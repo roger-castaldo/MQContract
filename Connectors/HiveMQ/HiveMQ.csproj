@@ -14,7 +14,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="HiveMQtt" Version="0.2*" />
+		<PackageReference Include="HiveMQtt" Version="0.47.1" />
 	</ItemGroup>
 
 	<ItemGroup>

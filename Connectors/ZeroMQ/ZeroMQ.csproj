@@ -13,7 +13,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="NetMQ" Version="4.*" />
+		<PackageReference Include="NetMQ" Version="4.0.4.5" />
 	</ItemGroup>
 
 	<ItemGroup>

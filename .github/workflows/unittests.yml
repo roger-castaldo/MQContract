@@ -20,8 +20,8 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: |
-          8.0.x
           10.0.x
+          11.0.x
     - name: Restore
       run: dotnet restore MQContract.sln --force
     - name: Build testing core
@@ -60,51 +60,51 @@ jobs:
       run: dotnet test -p:BlockMD=true --no-build --verbosity normal Testing/CQRSTesting
     - name: Test codegen
       run: dotnet test -p:BlockMD=true --no-build --verbosity normal Testing/CodeGenTesting
-    - name: Test activemq 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/ActiveMQ
     - name: Test activemq 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/ActiveMQ
-    - name: Test amazonsqns 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/AmazonSQNS
+    - name: Test activemq 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/ActiveMQ
     - name: Test amazonsqns 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/AmazonSQNS
-    - name: Test azureservicebus 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/AzureServiceBus
+    - name: Test amazonsqns 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/AmazonSQNS
     - name: Test azureservicebus 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/AzureServiceBus
-    - name: Test googlepubsub 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/GooglePubSub
+    - name: Test azureservicebus 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/AzureServiceBus
     - name: Test googlepubsub 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/GooglePubSub
-    - name: Test hivemq 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/HiveMQ
+    - name: Test googlepubsub 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/GooglePubSub
     - name: Test hivemq 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/HiveMQ
-    - name: Test inmemory 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/InMemory
+    - name: Test hivemq 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/HiveMQ
     - name: Test inmemory 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/InMemory
-    - name: Test kafka 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/Kafka
+    - name: Test inmemory 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/InMemory
     - name: Test kafka 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/Kafka
-    - name: Test nats 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/Nats
+    - name: Test kafka 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/Kafka
     - name: Test nats 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/Nats
-    - name: Test pulsar 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/Pulsar
+    - name: Test nats 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/Nats
     - name: Test pulsar 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/Pulsar
-    - name: Test rabbitmq 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/RabbitMQ
+    - name: Test pulsar 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/Pulsar
     - name: Test rabbitmq 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/RabbitMQ
-    - name: Test redis 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/Redis
+    - name: Test rabbitmq 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/RabbitMQ
     - name: Test redis 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/Redis
-    - name: Test zeromq 8.0
-      run: dotnet test -p:BlockMD=true --no-build --framework net8.0 Testing/ConnectorTesting/ZeroMQ
+    - name: Test redis 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/Redis
+    - name: Test zeromq 10.0
+      run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/ZeroMQ
     - name: Test zeromq 10.0
       run: dotnet test -p:BlockMD=true --no-build --framework net10.0 Testing/ConnectorTesting/ZeroMQ

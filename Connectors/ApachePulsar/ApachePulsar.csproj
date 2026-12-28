@@ -13,7 +13,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="DotPulsar" Version="[5.3.1,6.0.0)" />
+		<PackageReference Include="DotPulsar" Version="6.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>

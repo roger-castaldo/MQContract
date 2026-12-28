@@ -26,6 +26,7 @@
   - [AddQuerySubscriptionMap(isMatch,mapFunction)](#M-MQContract-ChannelMapper-AddQuerySubscriptionMap-System-Func{System-String,System-Boolean},System-Func{System-String,System-Threading-Tasks-ValueTask{System-String}}- 'MQContract.ChannelMapper.AddQuerySubscriptionMap(System.Func{System.String,System.Boolean},System.Func{System.String,System.Threading.Tasks.ValueTask{System.String}})')
 - [ConsumerRegistrationFailedException](#T-MQContract-ConsumerRegistrationFailedException 'MQContract.ConsumerRegistrationFailedException')
 - [Consuming](#T-MQContract-Logging-EventIds-Consuming 'MQContract.Logging.EventIds.Consuming')
+- [Consuming](#T-MQContract-Logging-Logs-Consuming 'MQContract.Logging.Logs.Consuming')
   - [AcknowledgingServiceMessage](#F-MQContract-Logging-EventIds-Consuming-AcknowledgingServiceMessage 'MQContract.Logging.EventIds.Consuming.AcknowledgingServiceMessage')
   - [CancellingSubscriptionToken](#F-MQContract-Logging-EventIds-Consuming-CancellingSubscriptionToken 'MQContract.Logging.EventIds.Consuming.CancellingSubscriptionToken')
   - [ProcessingServiceMessage](#F-MQContract-Logging-EventIds-Consuming-ProcessingServiceMessage 'MQContract.Logging.EventIds.Consuming.ProcessingServiceMessage')
@@ -34,6 +35,14 @@
   - [ReturningErrorMessage](#F-MQContract-Logging-EventIds-Consuming-ReturningErrorMessage 'MQContract.Logging.EventIds.Consuming.ReturningErrorMessage')
   - [ReturningValidResponse](#F-MQContract-Logging-EventIds-Consuming-ReturningValidResponse 'MQContract.Logging.EventIds.Consuming.ReturningValidResponse')
   - [WaitingToProcessMessage](#F-MQContract-Logging-EventIds-Consuming-WaitingToProcessMessage 'MQContract.Logging.EventIds.Consuming.WaitingToProcessMessage')
+  - [AcknowledgingServiceMessage()](#M-MQContract-Logging-Logs-Consuming-AcknowledgingServiceMessage-Microsoft-Extensions-Logging-ILogger,System-String- 'MQContract.Logging.Logs.Consuming.AcknowledgingServiceMessage(Microsoft.Extensions.Logging.ILogger,System.String)')
+  - [CancellingToken()](#M-MQContract-Logging-Logs-Consuming-CancellingToken-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Consuming.CancellingToken(Microsoft.Extensions.Logging.ILogger)')
+  - [ProcessingServiceMessage()](#M-MQContract-Logging-Logs-Consuming-ProcessingServiceMessage-Microsoft-Extensions-Logging-ILogger,System-String- 'MQContract.Logging.Logs.Consuming.ProcessingServiceMessage(Microsoft.Extensions.Logging.ILogger,System.String)')
+  - [ProcessingServiceMessageError()](#M-MQContract-Logging-Logs-Consuming-ProcessingServiceMessageError-Microsoft-Extensions-Logging-ILogger,System-Exception,System-String- 'MQContract.Logging.Logs.Consuming.ProcessingServiceMessageError(Microsoft.Extensions.Logging.ILogger,System.Exception,System.String)')
+  - [ReleasingMessageWait()](#M-MQContract-Logging-Logs-Consuming-ReleasingMessageWait-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Consuming.ReleasingMessageWait(Microsoft.Extensions.Logging.ILogger)')
+  - [ReturningErrorMessage()](#M-MQContract-Logging-Logs-Consuming-ReturningErrorMessage-Microsoft-Extensions-Logging-ILogger,System-String- 'MQContract.Logging.Logs.Consuming.ReturningErrorMessage(Microsoft.Extensions.Logging.ILogger,System.String)')
+  - [ReturningValidResponse()](#M-MQContract-Logging-Logs-Consuming-ReturningValidResponse-Microsoft-Extensions-Logging-ILogger,System-String- 'MQContract.Logging.Logs.Consuming.ReturningValidResponse(Microsoft.Extensions.Logging.ILogger,System.String)')
+  - [WaitingToProcessMessage()](#M-MQContract-Logging-Logs-Consuming-WaitingToProcessMessage-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Consuming.WaitingToProcessMessage(Microsoft.Extensions.Logging.ILogger)')
 - [ContractConnection](#T-MQContract-ContractConnection 'MQContract.ContractConnection')
   - [Instance(serviceConnection,defaultMessageEncoder,defaultMessageEncryptor,serviceProvider,logger,channelMapper)](#M-MQContract-ContractConnection-Instance-MQContract-Interfaces-Service-IMessageServiceConnection,MQContract-Interfaces-Encoding-IMessageEncoder,MQContract-Interfaces-Encrypting-IMessageEncryptor,System-IServiceProvider,Microsoft-Extensions-Logging-ILogger,MQContract-ChannelMapper- 'MQContract.ContractConnection.Instance(MQContract.Interfaces.Service.IMessageServiceConnection,MQContract.Interfaces.Encoding.IMessageEncoder,MQContract.Interfaces.Encrypting.IMessageEncryptor,System.IServiceProvider,Microsoft.Extensions.Logging.ILogger,MQContract.ChannelMapper)')
   - [MappedServiceInstance(defaultMessageEncoder,defaultMessageEncryptor,serviceProvider,logger,channelMapper)](#M-MQContract-ContractConnection-MappedServiceInstance-MQContract-Interfaces-Encoding-IMessageEncoder,MQContract-Interfaces-Encrypting-IMessageEncryptor,System-IServiceProvider,Microsoft-Extensions-Logging-ILogger,MQContract-ChannelMapper- 'MQContract.ContractConnection.MappedServiceInstance(MQContract.Interfaces.Encoding.IMessageEncoder,MQContract.Interfaces.Encrypting.IMessageEncryptor,System.IServiceProvider,Microsoft.Extensions.Logging.ILogger,MQContract.ChannelMapper)')
@@ -46,6 +55,7 @@
 - [InvalidQueryResponseMessageReceivedException](#T-MQContract-InvalidQueryResponseMessageReceivedException 'MQContract.InvalidQueryResponseMessageReceivedException')
 - [InvalidRetryCircuitBreakTriggersException](#T-MQContract-InvalidRetryCircuitBreakTriggersException 'MQContract.InvalidRetryCircuitBreakTriggersException')
 - [Lifetime](#T-MQContract-Logging-EventIds-Lifetime 'MQContract.Logging.EventIds.Lifetime')
+- [Lifetime](#T-MQContract-Logging-Logs-Lifetime 'MQContract.Logging.Logs.Lifetime')
   - [ClosingAllInboxes](#F-MQContract-Logging-EventIds-Lifetime-ClosingAllInboxes 'MQContract.Logging.EventIds.Lifetime.ClosingAllInboxes')
   - [ClosingConnection](#F-MQContract-Logging-EventIds-Lifetime-ClosingConnection 'MQContract.Logging.EventIds.Lifetime.ClosingConnection')
   - [ConstructingQueryResponseSubscription](#F-MQContract-Logging-EventIds-Lifetime-ConstructingQueryResponseSubscription 'MQContract.Logging.EventIds.Lifetime.ConstructingQueryResponseSubscription')
@@ -71,11 +81,37 @@
   - [QueryResponseSubscriptionEstablishmentSucceeded](#F-MQContract-Logging-EventIds-Lifetime-QueryResponseSubscriptionEstablishmentSucceeded 'MQContract.Logging.EventIds.Lifetime.QueryResponseSubscriptionEstablishmentSucceeded')
   - [RegisteringMiddleware](#F-MQContract-Logging-EventIds-Lifetime-RegisteringMiddleware 'MQContract.Logging.EventIds.Lifetime.RegisteringMiddleware')
   - [SettingUpInboxSubscription](#F-MQContract-Logging-EventIds-Lifetime-SettingUpInboxSubscription 'MQContract.Logging.EventIds.Lifetime.SettingUpInboxSubscription')
+  - [ClosingAllInboxes()](#M-MQContract-Logging-Logs-Lifetime-ClosingAllInboxes-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.ClosingAllInboxes(Microsoft.Extensions.Logging.ILogger)')
+  - [ClosingConnection()](#M-MQContract-Logging-Logs-Lifetime-ClosingConnection-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.ClosingConnection(Microsoft.Extensions.Logging.ILogger)')
+  - [ConstructingSubscription()](#M-MQContract-Logging-Logs-Lifetime-ConstructingSubscription-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type,System-String,System-String- 'MQContract.Logging.Logs.Lifetime.ConstructingSubscription(Microsoft.Extensions.Logging.ILogger,System.Type,System.Type,System.String,System.String)')
+  - [ConsumerRegistrationFailed()](#M-MQContract-Logging-Logs-Lifetime-ConsumerRegistrationFailed-Microsoft-Extensions-Logging-ILogger,System-Exception,System-String,System-Type- 'MQContract.Logging.Logs.Lifetime.ConsumerRegistrationFailed(Microsoft.Extensions.Logging.ILogger,System.Exception,System.String,System.Type)')
+  - [CreatingPubSubSubscription()](#M-MQContract-Logging-Logs-Lifetime-CreatingPubSubSubscription-Microsoft-Extensions-Logging-ILogger,System-Type,System-String,System-String- 'MQContract.Logging.Logs.Lifetime.CreatingPubSubSubscription(Microsoft.Extensions.Logging.ILogger,System.Type,System.String,System.String)')
+  - [CreatingSubscription()](#M-MQContract-Logging-Logs-Lifetime-CreatingSubscription-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type,System-String,System-String- 'MQContract.Logging.Logs.Lifetime.CreatingSubscription(Microsoft.Extensions.Logging.ILogger,System.Type,System.Type,System.String,System.String)')
+  - [DisposedQueryResponseSubscription()](#M-MQContract-Logging-Logs-Lifetime-DisposedQueryResponseSubscription-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.DisposedQueryResponseSubscription(Microsoft.Extensions.Logging.ILogger)')
+  - [DisposingQueryResponseSubscription()](#M-MQContract-Logging-Logs-Lifetime-DisposingQueryResponseSubscription-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.DisposingQueryResponseSubscription(Microsoft.Extensions.Logging.ILogger)')
+  - [EnablingMetricMiddleware()](#M-MQContract-Logging-Logs-Lifetime-EnablingMetricMiddleware-Microsoft-Extensions-Logging-ILogger,System-Diagnostics-Metrics-Meter,System-Boolean- 'MQContract.Logging.Logs.Lifetime.EnablingMetricMiddleware(Microsoft.Extensions.Logging.ILogger,System.Diagnostics.Metrics.Meter,System.Boolean)')
+  - [ErrorEstablishingSubscription()](#M-MQContract-Logging-Logs-Lifetime-ErrorEstablishingSubscription-Microsoft-Extensions-Logging-ILogger,System-Exception- 'MQContract.Logging.Logs.Lifetime.ErrorEstablishingSubscription(Microsoft.Extensions.Logging.ILogger,System.Exception)')
+  - [EstablishingInbox()](#M-MQContract-Logging-Logs-Lifetime-EstablishingInbox-Microsoft-Extensions-Logging-ILogger,System-String- 'MQContract.Logging.Logs.Lifetime.EstablishingInbox(Microsoft.Extensions.Logging.ILogger,System.String)')
+  - [EstablishingNewInbox()](#M-MQContract-Logging-Logs-Lifetime-EstablishingNewInbox-Microsoft-Extensions-Logging-ILogger,System-String- 'MQContract.Logging.Logs.Lifetime.EstablishingNewInbox(Microsoft.Extensions.Logging.ILogger,System.String)')
+  - [EstablishingPubSubServiceSubscription()](#M-MQContract-Logging-Logs-Lifetime-EstablishingPubSubServiceSubscription-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.EstablishingPubSubServiceSubscription(Microsoft.Extensions.Logging.ILogger)')
+  - [EstablishingPubSubSubscription()](#M-MQContract-Logging-Logs-Lifetime-EstablishingPubSubSubscription-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.EstablishingPubSubSubscription(Microsoft.Extensions.Logging.ILogger)')
+  - [EstablishingQueryResponseServiceSubscription()](#M-MQContract-Logging-Logs-Lifetime-EstablishingQueryResponseServiceSubscription-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.EstablishingQueryResponseServiceSubscription(Microsoft.Extensions.Logging.ILogger)')
+  - [EstablishingQueryResponseSubscriptionSuccess()](#M-MQContract-Logging-Logs-Lifetime-EstablishingQueryResponseSubscriptionSuccess-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.EstablishingQueryResponseSubscriptionSuccess(Microsoft.Extensions.Logging.ILogger)')
+  - [EstablishingQueryResponseSubscriptionWithPubSubServiceSubscription()](#M-MQContract-Logging-Logs-Lifetime-EstablishingQueryResponseSubscriptionWithPubSubServiceSubscription-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.EstablishingQueryResponseSubscriptionWithPubSubServiceSubscription(Microsoft.Extensions.Logging.ILogger)')
+  - [EstablishingServiceSubscription()](#M-MQContract-Logging-Logs-Lifetime-EstablishingServiceSubscription-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.EstablishingServiceSubscription(Microsoft.Extensions.Logging.ILogger)')
+  - [EstablishingSubscription()](#M-MQContract-Logging-Logs-Lifetime-EstablishingSubscription-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.EstablishingSubscription(Microsoft.Extensions.Logging.ILogger)')
+  - [EstablishingSubscriptionFailed()](#M-MQContract-Logging-Logs-Lifetime-EstablishingSubscriptionFailed-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.EstablishingSubscriptionFailed(Microsoft.Extensions.Logging.ILogger)')
+  - [PubSubSubscriptionEstablishmentFailed()](#M-MQContract-Logging-Logs-Lifetime-PubSubSubscriptionEstablishmentFailed-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.PubSubSubscriptionEstablishmentFailed(Microsoft.Extensions.Logging.ILogger)')
+  - [PubSubSubscriptionEstablishmentSucceeded()](#M-MQContract-Logging-Logs-Lifetime-PubSubSubscriptionEstablishmentSucceeded-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Lifetime.PubSubSubscriptionEstablishmentSucceeded(Microsoft.Extensions.Logging.ILogger)')
+  - [RegisteringMiddleware()](#M-MQContract-Logging-Logs-Lifetime-RegisteringMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Lifetime.RegisteringMiddleware(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [SettingUpInbox()](#M-MQContract-Logging-Logs-Lifetime-SettingUpInbox-Microsoft-Extensions-Logging-ILogger,System-Guid- 'MQContract.Logging.Logs.Lifetime.SettingUpInbox(Microsoft.Extensions.Logging.ILogger,System.Guid)')
+  - [SubscriptionEndAsync()](#M-MQContract-Logging-Logs-Lifetime-SubscriptionEndAsync-Microsoft-Extensions-Logging-ILogger,System-Guid- 'MQContract.Logging.Logs.Lifetime.SubscriptionEndAsync(Microsoft.Extensions.Logging.ILogger,System.Guid)')
 - [MessageChannelNullException](#T-MQContract-MessageChannelNullException 'MQContract.MessageChannelNullException')
 - [MessageConversionException](#T-MQContract-MessageConversionException 'MQContract.MessageConversionException')
 - [NoConnectionMatchException](#T-MQContract-NoConnectionMatchException 'MQContract.NoConnectionMatchException')
 - [PingNotSupportedException](#T-MQContract-PingNotSupportedException 'MQContract.PingNotSupportedException')
 - [Pipeline](#T-MQContract-Logging-EventIds-Pipeline 'MQContract.Logging.EventIds.Pipeline')
+- [Pipeline](#T-MQContract-Logging-Logs-Pipeline 'MQContract.Logging.Logs.Pipeline')
   - [AttemptingToProcessInboxMessage](#F-MQContract-Logging-EventIds-Pipeline-AttemptingToProcessInboxMessage 'MQContract.Logging.EventIds.Pipeline.AttemptingToProcessInboxMessage')
   - [DecodingServiceMessage](#F-MQContract-Logging-EventIds-Pipeline-DecodingServiceMessage 'MQContract.Logging.EventIds.Pipeline.DecodingServiceMessage')
   - [ExecutingAfterMessageDecodeMiddleware](#F-MQContract-Logging-EventIds-Pipeline-ExecutingAfterMessageDecodeMiddleware 'MQContract.Logging.EventIds.Pipeline.ExecutingAfterMessageDecodeMiddleware')
@@ -94,7 +130,26 @@
   - [ReceivedInvalidQueryResponseMessage](#F-MQContract-Logging-EventIds-Pipeline-ReceivedInvalidQueryResponseMessage 'MQContract.Logging.EventIds.Pipeline.ReceivedInvalidQueryResponseMessage')
   - [ResilienceFailedToFallback](#F-MQContract-Logging-EventIds-Pipeline-ResilienceFailedToFallback 'MQContract.Logging.EventIds.Pipeline.ResilienceFailedToFallback')
   - [ResilienceRetryTriggered](#F-MQContract-Logging-EventIds-Pipeline-ResilienceRetryTriggered 'MQContract.Logging.EventIds.Pipeline.ResilienceRetryTriggered')
+  - [AttemptingToProcessInboxMessage()](#M-MQContract-Logging-Logs-Pipeline-AttemptingToProcessInboxMessage-Microsoft-Extensions-Logging-ILogger,System-Guid- 'MQContract.Logging.Logs.Pipeline.AttemptingToProcessInboxMessage(Microsoft.Extensions.Logging.ILogger,System.Guid)')
+  - [DecodingServiceMessage()](#M-MQContract-Logging-Logs-Pipeline-DecodingServiceMessage-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Pipeline.DecodingServiceMessage(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [ExecutingGenericAfterDecodeMiddleware()](#M-MQContract-Logging-Logs-Pipeline-ExecutingGenericAfterDecodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Pipeline.ExecutingGenericAfterDecodeMiddleware(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [ExecutingGenericAfterEncodeMiddleware()](#M-MQContract-Logging-Logs-Pipeline-ExecutingGenericAfterEncodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Pipeline.ExecutingGenericAfterEncodeMiddleware(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [ExecutingGenericBeforeDecodeMiddleware()](#M-MQContract-Logging-Logs-Pipeline-ExecutingGenericBeforeDecodeMiddleware-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Pipeline.ExecutingGenericBeforeDecodeMiddleware(Microsoft.Extensions.Logging.ILogger)')
+  - [ExecutingGenericBeforeEncodeMiddleware()](#M-MQContract-Logging-Logs-Pipeline-ExecutingGenericBeforeEncodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Pipeline.ExecutingGenericBeforeEncodeMiddleware(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [ExecutingSpecificAfterDecodeMiddleware()](#M-MQContract-Logging-Logs-Pipeline-ExecutingSpecificAfterDecodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Pipeline.ExecutingSpecificAfterDecodeMiddleware(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [ExecutingSpecificBeforeEncodeMiddleware()](#M-MQContract-Logging-Logs-Pipeline-ExecutingSpecificBeforeEncodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Pipeline.ExecutingSpecificBeforeEncodeMiddleware(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [ExtractingQueryResponseType()](#M-MQContract-Logging-Logs-Pipeline-ExtractingQueryResponseType-Microsoft-Extensions-Logging-ILogger,System-Type,System-String,System-String- 'MQContract.Logging.Logs.Pipeline.ExtractingQueryResponseType(Microsoft.Extensions.Logging.ILogger,System.Type,System.String,System.String)')
+  - [FilteringServiceMessageByHeaders()](#M-MQContract-Logging-Logs-Pipeline-FilteringServiceMessageByHeaders-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Pipeline.FilteringServiceMessageByHeaders(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [FilteringServiceMessageInFull()](#M-MQContract-Logging-Logs-Pipeline-FilteringServiceMessageInFull-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Pipeline.FilteringServiceMessageInFull(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [ProcessingExceptionOccured()](#M-MQContract-Logging-Logs-Pipeline-ProcessingExceptionOccured-Microsoft-Extensions-Logging-ILogger,System-Exception,System-String,System-Type- 'MQContract.Logging.Logs.Pipeline.ProcessingExceptionOccured(Microsoft.Extensions.Logging.ILogger,System.Exception,System.String,System.Type)')
+  - [ProcessingQueryResponse()](#M-MQContract-Logging-Logs-Pipeline-ProcessingQueryResponse-Microsoft-Extensions-Logging-ILogger,System-Type,System-String- 'MQContract.Logging.Logs.Pipeline.ProcessingQueryResponse(Microsoft.Extensions.Logging.ILogger,System.Type,System.String)')
+  - [ProducingServiceMessage()](#M-MQContract-Logging-Logs-Pipeline-ProducingServiceMessage-Microsoft-Extensions-Logging-ILogger,System-Type- 'MQContract.Logging.Logs.Pipeline.ProducingServiceMessage(Microsoft.Extensions.Logging.ILogger,System.Type)')
+  - [ReceivedInvalidQueryResponseMessage()](#M-MQContract-Logging-Logs-Pipeline-ReceivedInvalidQueryResponseMessage-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Pipeline.ReceivedInvalidQueryResponseMessage(Microsoft.Extensions.Logging.ILogger)')
+  - [ReplyChannelMapped()](#M-MQContract-Logging-Logs-Pipeline-ReplyChannelMapped-Microsoft-Extensions-Logging-ILogger,System-String- 'MQContract.Logging.Logs.Pipeline.ReplyChannelMapped(Microsoft.Extensions.Logging.ILogger,System.String)')
+  - [ResilienceFailedToFallback()](#M-MQContract-Logging-Logs-Pipeline-ResilienceFailedToFallback-Microsoft-Extensions-Logging-ILogger,System-Exception- 'MQContract.Logging.Logs.Pipeline.ResilienceFailedToFallback(Microsoft.Extensions.Logging.ILogger,System.Exception)')
+  - [ResilienceRetryTriggered()](#M-MQContract-Logging-Logs-Pipeline-ResilienceRetryTriggered-Microsoft-Extensions-Logging-ILogger,System-String- 'MQContract.Logging.Logs.Pipeline.ResilienceRetryTriggered(Microsoft.Extensions.Logging.ILogger,System.String)')
 - [Publishing](#T-MQContract-Logging-EventIds-Publishing 'MQContract.Logging.EventIds.Publishing')
+- [Publishing](#T-MQContract-Logging-Logs-Publishing 'MQContract.Logging.Logs.Publishing')
   - [AttemptingQueryResponse](#F-MQContract-Logging-EventIds-Publishing-AttemptingQueryResponse 'MQContract.Logging.EventIds.Publishing.AttemptingQueryResponse')
   - [AttemptingQueryResponseOnPubSubService](#F-MQContract-Logging-EventIds-Publishing-AttemptingQueryResponseOnPubSubService 'MQContract.Logging.EventIds.Publishing.AttemptingQueryResponseOnPubSubService')
   - [BulkPublishingMessages](#F-MQContract-Logging-EventIds-Publishing-BulkPublishingMessages 'MQContract.Logging.EventIds.Publishing.BulkPublishingMessages')
@@ -113,18 +168,43 @@
   - [TransmittingPubSubQuery](#F-MQContract-Logging-EventIds-Publishing-TransmittingPubSubQuery 'MQContract.Logging.EventIds.Publishing.TransmittingPubSubQuery')
   - [TransmittingPubSubQueryFailed](#F-MQContract-Logging-EventIds-Publishing-TransmittingPubSubQueryFailed 'MQContract.Logging.EventIds.Publishing.TransmittingPubSubQueryFailed')
   - [WaitingOnPubSubQueryResponse](#F-MQContract-Logging-EventIds-Publishing-WaitingOnPubSubQueryResponse 'MQContract.Logging.EventIds.Publishing.WaitingOnPubSubQueryResponse')
+  - [AttemptingQueryResponse()](#M-MQContract-Logging-Logs-Publishing-AttemptingQueryResponse-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type- 'MQContract.Logging.Logs.Publishing.AttemptingQueryResponse(Microsoft.Extensions.Logging.ILogger,System.Type,System.Type)')
+  - [AttemptingQueryResponseOnPubSubService()](#M-MQContract-Logging-Logs-Publishing-AttemptingQueryResponseOnPubSubService-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type,System-String- 'MQContract.Logging.Logs.Publishing.AttemptingQueryResponseOnPubSubService(Microsoft.Extensions.Logging.ILogger,System.Type,System.Type,System.String)')
+  - [BulkPublishingMessages()](#M-MQContract-Logging-Logs-Publishing-BulkPublishingMessages-Microsoft-Extensions-Logging-ILogger,System-Type,System-String- 'MQContract.Logging.Logs.Publishing.BulkPublishingMessages(Microsoft.Extensions.Logging.ILogger,System.Type,System.String)')
+  - [ExecutingBulkPublish()](#M-MQContract-Logging-Logs-Publishing-ExecutingBulkPublish-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Publishing.ExecutingBulkPublish(Microsoft.Extensions.Logging.ILogger)')
+  - [ExecutingQuery()](#M-MQContract-Logging-Logs-Publishing-ExecutingQuery-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type,System-String,System-String- 'MQContract.Logging.Logs.Publishing.ExecutingQuery(Microsoft.Extensions.Logging.ILogger,System.Type,System.Type,System.String,System.String)')
+  - [ExecutingQueryResponseOnInboxService()](#M-MQContract-Logging-Logs-Publishing-ExecutingQueryResponseOnInboxService-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Publishing.ExecutingQueryResponseOnInboxService(Microsoft.Extensions.Logging.ILogger)')
+  - [ExecutingQueryResponseOnPubSubService()](#M-MQContract-Logging-Logs-Publishing-ExecutingQueryResponseOnPubSubService-Microsoft-Extensions-Logging-ILogger,System-String- 'MQContract.Logging.Logs.Publishing.ExecutingQueryResponseOnPubSubService(Microsoft.Extensions.Logging.ILogger,System.String)')
+  - [ExecutingQueryResponseOnQueryResponseService()](#M-MQContract-Logging-Logs-Publishing-ExecutingQueryResponseOnQueryResponseService-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Publishing.ExecutingQueryResponseOnQueryResponseService(Microsoft.Extensions.Logging.ILogger)')
+  - [InboxQueryMessageTimedout()](#M-MQContract-Logging-Logs-Publishing-InboxQueryMessageTimedout-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Publishing.InboxQueryMessageTimedout(Microsoft.Extensions.Logging.ILogger)')
+  - [PubSubQueryResponseRecieved()](#M-MQContract-Logging-Logs-Publishing-PubSubQueryResponseRecieved-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Publishing.PubSubQueryResponseRecieved(Microsoft.Extensions.Logging.ILogger)')
+  - [PublishingMessage()](#M-MQContract-Logging-Logs-Publishing-PublishingMessage-Microsoft-Extensions-Logging-ILogger,System-Type,System-String- 'MQContract.Logging.Logs.Publishing.PublishingMessage(Microsoft.Extensions.Logging.ILogger,System.Type,System.String)')
+  - [QueryExceptionOccured()](#M-MQContract-Logging-Logs-Publishing-QueryExceptionOccured-Microsoft-Extensions-Logging-ILogger,System-Exception- 'MQContract.Logging.Logs.Publishing.QueryExceptionOccured(Microsoft.Extensions.Logging.ILogger,System.Exception)')
+  - [StartingResponseListener()](#M-MQContract-Logging-Logs-Publishing-StartingResponseListener-Microsoft-Extensions-Logging-ILogger,System-Guid- 'MQContract.Logging.Logs.Publishing.StartingResponseListener(Microsoft.Extensions.Logging.ILogger,System.Guid)')
+  - [TransmittingInboxQuery()](#M-MQContract-Logging-Logs-Publishing-TransmittingInboxQuery-Microsoft-Extensions-Logging-ILogger,System-Guid- 'MQContract.Logging.Logs.Publishing.TransmittingInboxQuery(Microsoft.Extensions.Logging.ILogger,System.Guid)')
+  - [TransmittingInboxQueryFailed()](#M-MQContract-Logging-Logs-Publishing-TransmittingInboxQueryFailed-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Publishing.TransmittingInboxQueryFailed(Microsoft.Extensions.Logging.ILogger)')
+  - [TransmittingPubSubQuery()](#M-MQContract-Logging-Logs-Publishing-TransmittingPubSubQuery-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Publishing.TransmittingPubSubQuery(Microsoft.Extensions.Logging.ILogger)')
+  - [TransmittingPubSubQueryFailed()](#M-MQContract-Logging-Logs-Publishing-TransmittingPubSubQueryFailed-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Publishing.TransmittingPubSubQueryFailed(Microsoft.Extensions.Logging.ILogger)')
+  - [WaitingOnPubSubQueryResponse()](#M-MQContract-Logging-Logs-Publishing-WaitingOnPubSubQueryResponse-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Publishing.WaitingOnPubSubQueryResponse(Microsoft.Extensions.Logging.ILogger)')
 - [QueryExecutionFailedException](#T-MQContract-QueryExecutionFailedException 'MQContract.QueryExecutionFailedException')
 - [QueryResponseException](#T-MQContract-QueryResponseException 'MQContract.QueryResponseException')
 - [QueryTimeoutException](#T-MQContract-QueryTimeoutException 'MQContract.QueryTimeoutException')
 - [SubscriptionFailedException](#T-MQContract-SubscriptionFailedException 'MQContract.SubscriptionFailedException')
 - [TooManyConnectionMatchesException](#T-MQContract-TooManyConnectionMatchesException 'MQContract.TooManyConnectionMatchesException')
 - [Transport](#T-MQContract-Logging-EventIds-Transport 'MQContract.Logging.EventIds.Transport')
+- [Transport](#T-MQContract-Logging-Logs-Transport 'MQContract.Logging.Logs.Transport')
   - [LocatedTooManyConnections](#F-MQContract-Logging-EventIds-Transport-LocatedTooManyConnections 'MQContract.Logging.EventIds.Transport.LocatedTooManyConnections')
   - [LocatedTooManyConnectionsForMapType](#F-MQContract-Logging-EventIds-Transport-LocatedTooManyConnectionsForMapType 'MQContract.Logging.EventIds.Transport.LocatedTooManyConnectionsForMapType')
   - [LocatingConnections](#F-MQContract-Logging-EventIds-Transport-LocatingConnections 'MQContract.Logging.EventIds.Transport.LocatingConnections')
   - [LocatingConnectionsForMapType](#F-MQContract-Logging-EventIds-Transport-LocatingConnectionsForMapType 'MQContract.Logging.EventIds.Transport.LocatingConnectionsForMapType')
   - [PingServiceConnection](#F-MQContract-Logging-EventIds-Transport-PingServiceConnection 'MQContract.Logging.EventIds.Transport.PingServiceConnection')
   - [UnableToLocateConnections](#F-MQContract-Logging-EventIds-Transport-UnableToLocateConnections 'MQContract.Logging.EventIds.Transport.UnableToLocateConnections')
+  - [LocatedTooManyConnections()](#M-MQContract-Logging-Logs-Transport-LocatedTooManyConnections-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,System-Collections-Generic-IEnumerable{System-String}- 'MQContract.Logging.Logs.Transport.LocatedTooManyConnections(Microsoft.Extensions.Logging.ILogger,System.String,System.Type,System.Collections.Generic.IEnumerable{System.String})')
+  - [LocatedTooManyConnectionsForMapType()](#M-MQContract-Logging-Logs-Transport-LocatedTooManyConnectionsForMapType-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,MQContract-ChannelMapper-MapTypes- 'MQContract.Logging.Logs.Transport.LocatedTooManyConnectionsForMapType(Microsoft.Extensions.Logging.ILogger,System.String,System.Type,MQContract.ChannelMapper.MapTypes)')
+  - [LocatingConnections()](#M-MQContract-Logging-Logs-Transport-LocatingConnections-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,System-Collections-Generic-IEnumerable{System-String}- 'MQContract.Logging.Logs.Transport.LocatingConnections(Microsoft.Extensions.Logging.ILogger,System.String,System.Type,System.Collections.Generic.IEnumerable{System.String})')
+  - [LocatingConnectionsForMapType()](#M-MQContract-Logging-Logs-Transport-LocatingConnectionsForMapType-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,MQContract-ChannelMapper-MapTypes- 'MQContract.Logging.Logs.Transport.LocatingConnectionsForMapType(Microsoft.Extensions.Logging.ILogger,System.String,System.Type,MQContract.ChannelMapper.MapTypes)')
+  - [PingServiceConnection()](#M-MQContract-Logging-Logs-Transport-PingServiceConnection-Microsoft-Extensions-Logging-ILogger- 'MQContract.Logging.Logs.Transport.PingServiceConnection(Microsoft.Extensions.Logging.ILogger)')
+  - [UnableToLocateConnections()](#M-MQContract-Logging-Logs-Transport-UnableToLocateConnections-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,System-Collections-Generic-IEnumerable{System-String}- 'MQContract.Logging.Logs.Transport.UnableToLocateConnections(Microsoft.Extensions.Logging.ILogger,System.String,System.Type,System.Collections.Generic.IEnumerable{System.String})')
 - [UnknownResponseTypeException](#T-MQContract-UnknownResponseTypeException 'MQContract.UnknownResponseTypeException')
 
 <a name='T-MQContract-ChannelMapper'></a>
@@ -516,6 +596,13 @@ MQContract.Logging.EventIds
 Consumer related event id values.
 Covers processing, acknowledgement and response handling while consuming messages.
 
+<a name='T-MQContract-Logging-Logs-Consuming'></a>
+## Consuming `type`
+
+##### Namespace
+
+MQContract.Logging.Logs
+
 <a name='F-MQContract-Logging-EventIds-Consuming-AcknowledgingServiceMessage'></a>
 ### AcknowledgingServiceMessage `constants`
 
@@ -579,6 +666,110 @@ Logged when a consumed message results in returning a valid response to the call
 
 Logged when a message is queued / waiting to be processed.
 (22411 - Information)
+
+<a name='M-MQContract-Logging-Logs-Consuming-AcknowledgingServiceMessage-Microsoft-Extensions-Logging-ILogger,System-String-'></a>
+### AcknowledgingServiceMessage() `method`
+
+##### Summary
+
+Acknowledging service message with ID: {MessageID}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Consuming-CancellingToken-Microsoft-Extensions-Logging-ILogger-'></a>
+### CancellingToken() `method`
+
+##### Summary
+
+Cancelling token for QueryResponseSubscription.
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Consuming-ProcessingServiceMessage-Microsoft-Extensions-Logging-ILogger,System-String-'></a>
+### ProcessingServiceMessage() `method`
+
+##### Summary
+
+Processing service message with ID: {MessageID}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Consuming-ProcessingServiceMessageError-Microsoft-Extensions-Logging-ILogger,System-Exception,System-String-'></a>
+### ProcessingServiceMessageError() `method`
+
+##### Summary
+
+Error occurred while processing service message with ID: {MessageID}
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Consuming-ReleasingMessageWait-Microsoft-Extensions-Logging-ILogger-'></a>
+### ReleasingMessageWait() `method`
+
+##### Summary
+
+Setting manual reset event for synchronous operation.
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Consuming-ReturningErrorMessage-Microsoft-Extensions-Logging-ILogger,System-String-'></a>
+### ReturningErrorMessage() `method`
+
+##### Summary
+
+Returning error response for message with ID: {MessageID}
+
+Warning
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Consuming-ReturningValidResponse-Microsoft-Extensions-Logging-ILogger,System-String-'></a>
+### ReturningValidResponse() `method`
+
+##### Summary
+
+Returning valid service response for message with ID: {MessageID}
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Consuming-WaitingToProcessMessage-Microsoft-Extensions-Logging-ILogger-'></a>
+### WaitingToProcessMessage() `method`
+
+##### Summary
+
+Waiting for manual reset event to complete synchronous operation.
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
 
 <a name='T-MQContract-ContractConnection'></a>
 ## ContractConnection `type`
@@ -781,6 +972,13 @@ MQContract.Logging.EventIds
 Connection / lifetime related event id values.
 These ids cover creation, teardown and lifecycle operations for subscriptions, inboxes and middleware registration.
 
+<a name='T-MQContract-Logging-Logs-Lifetime'></a>
+## Lifetime `type`
+
+##### Namespace
+
+MQContract.Logging.Logs
+
 <a name='F-MQContract-Logging-EventIds-Lifetime-ClosingAllInboxes'></a>
 ### ClosingAllInboxes `constants`
 
@@ -981,6 +1179,331 @@ Logged when middleware is being registered with the pipeline.
 Logged when inbox subscription setup is in progress.
 (31207 - Information)
 
+<a name='M-MQContract-Logging-Logs-Lifetime-ClosingAllInboxes-Microsoft-Extensions-Logging-ILogger-'></a>
+### ClosingAllInboxes() `method`
+
+##### Summary
+
+Closing all open inbox subscriptions
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-ClosingConnection-Microsoft-Extensions-Logging-ILogger-'></a>
+### ClosingConnection() `method`
+
+##### Summary
+
+Closing contract connection
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-ConstructingSubscription-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type,System-String,System-String-'></a>
+### ConstructingSubscription() `method`
+
+##### Summary
+
+Constructing QueryResponse subscription for {TQuery} answering with {TQueryResponse} on {Channel} in {Group}
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-ConsumerRegistrationFailed-Microsoft-Extensions-Logging-ILogger,System-Exception,System-String,System-Type-'></a>
+### ConsumerRegistrationFailed() `method`
+
+##### Summary
+
+An error occured attempting to register a {ConsumerName} of type {ConsumerType}
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-CreatingPubSubSubscription-Microsoft-Extensions-Logging-ILogger,System-Type,System-String,System-String-'></a>
+### CreatingPubSubSubscription() `method`
+
+##### Summary
+
+Creating PubSub Subscription for {MessageType} on {Channel} in {Group}.
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-CreatingSubscription-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type,System-String,System-String-'></a>
+### CreatingSubscription() `method`
+
+##### Summary
+
+Creating QueryResponse subscription for message query {TQuery} and response {TQueryResponse} on channel {Channel} in group {Group}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-DisposedQueryResponseSubscription-Microsoft-Extensions-Logging-ILogger-'></a>
+### DisposedQueryResponseSubscription() `method`
+
+##### Summary
+
+Resources for QueryResponseSubscription have been disposed.
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-DisposingQueryResponseSubscription-Microsoft-Extensions-Logging-ILogger-'></a>
+### DisposingQueryResponseSubscription() `method`
+
+##### Summary
+
+Disposing resources for QueryResponseSubscription.
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EnablingMetricMiddleware-Microsoft-Extensions-Logging-ILogger,System-Diagnostics-Metrics-Meter,System-Boolean-'></a>
+### EnablingMetricMiddleware() `method`
+
+##### Summary
+
+Enabling metrics on service connection with {Meter} and {UseInternal}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-ErrorEstablishingSubscription-Microsoft-Extensions-Logging-ILogger,System-Exception-'></a>
+### ErrorEstablishingSubscription() `method`
+
+##### Summary
+
+Error occurred while establishing the subscription.
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingInbox-Microsoft-Extensions-Logging-ILogger,System-String-'></a>
+### EstablishingInbox() `method`
+
+##### Summary
+
+Establishing an instance of Inbox Message style handling for a QueryResponse call on {ConnectionName}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingNewInbox-Microsoft-Extensions-Logging-ILogger,System-String-'></a>
+### EstablishingNewInbox() `method`
+
+##### Summary
+
+Establishing new Inbox Subscription for {ConnectionName}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingPubSubServiceSubscription-Microsoft-Extensions-Logging-ILogger-'></a>
+### EstablishingPubSubServiceSubscription() `method`
+
+##### Summary
+
+Establishing underlying service subscription for PubSub subscription.
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingPubSubSubscription-Microsoft-Extensions-Logging-ILogger-'></a>
+### EstablishingPubSubSubscription() `method`
+
+##### Summary
+
+Establishing PubSub Subscription connection.
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingQueryResponseServiceSubscription-Microsoft-Extensions-Logging-ILogger-'></a>
+### EstablishingQueryResponseServiceSubscription() `method`
+
+##### Summary
+
+Establishing underlying QueryResponse service subscription.
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingQueryResponseSubscriptionSuccess-Microsoft-Extensions-Logging-ILogger-'></a>
+### EstablishingQueryResponseSubscriptionSuccess() `method`
+
+##### Summary
+
+Successfully established QueryResponse subscription.
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingQueryResponseSubscriptionWithPubSubServiceSubscription-Microsoft-Extensions-Logging-ILogger-'></a>
+### EstablishingQueryResponseSubscriptionWithPubSubServiceSubscription() `method`
+
+##### Summary
+
+Establishing underlying PubSub service subscription to listen for incoming queries.
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingServiceSubscription-Microsoft-Extensions-Logging-ILogger-'></a>
+### EstablishingServiceSubscription() `method`
+
+##### Summary
+
+Establishing underlying service subscription for QueryResponse subscription.
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingSubscription-Microsoft-Extensions-Logging-ILogger-'></a>
+### EstablishingSubscription() `method`
+
+##### Summary
+
+Establishing QueryResponse subscription
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-EstablishingSubscriptionFailed-Microsoft-Extensions-Logging-ILogger-'></a>
+### EstablishingSubscriptionFailed() `method`
+
+##### Summary
+
+Failed to establish subscription
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-PubSubSubscriptionEstablishmentFailed-Microsoft-Extensions-Logging-ILogger-'></a>
+### PubSubSubscriptionEstablishmentFailed() `method`
+
+##### Summary
+
+Establishment of PubSub Subscription connection failed.
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-PubSubSubscriptionEstablishmentSucceeded-Microsoft-Extensions-Logging-ILogger-'></a>
+### PubSubSubscriptionEstablishmentSucceeded() `method`
+
+##### Summary
+
+Successfully established PubSub subscription.
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-RegisteringMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### RegisteringMiddleware() `method`
+
+##### Summary
+
+Registering middleware of type {Type}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-SettingUpInbox-Microsoft-Extensions-Logging-ILogger,System-Guid-'></a>
+### SettingUpInbox() `method`
+
+##### Summary
+
+Setting up Inbox Message listener with {CorrelationID}
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Lifetime-SubscriptionEndAsync-Microsoft-Extensions-Logging-ILogger,System-Guid-'></a>
+### SubscriptionEndAsync() `method`
+
+##### Summary
+
+Calling subscription {ID} end async
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
 <a name='T-MQContract-MessageChannelNullException'></a>
 ## MessageChannelNullException `type`
 
@@ -1036,6 +1559,13 @@ MQContract.Logging.EventIds
 
 Pipeline related event id values.
 These ids cover middleware execution, message production/decoding and resilience events on the message processing pipeline.
+
+<a name='T-MQContract-Logging-Logs-Pipeline'></a>
+## Pipeline `type`
+
+##### Namespace
+
+MQContract.Logging.Logs
 
 <a name='F-MQContract-Logging-EventIds-Pipeline-AttemptingToProcessInboxMessage'></a>
 ### AttemptingToProcessInboxMessage `constants`
@@ -1181,6 +1711,240 @@ Logged when resilience fallback could not be performed after retries.
 Logged when a resilience retry is triggered for an operation in the pipeline.
 (22600 - Debug)
 
+<a name='M-MQContract-Logging-Logs-Pipeline-AttemptingToProcessInboxMessage-Microsoft-Extensions-Logging-ILogger,System-Guid-'></a>
+### AttemptingToProcessInboxMessage() `method`
+
+##### Summary
+
+Attempting to process Inbox message with {CorrelationID}
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-DecodingServiceMessage-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### DecodingServiceMessage() `method`
+
+##### Summary
+
+Decoding Service Message message of type {Type}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ExecutingGenericAfterDecodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### ExecutingGenericAfterDecodeMiddleware() `method`
+
+##### Summary
+
+Executing generic After Message Decode middleware for message of type {Type}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ExecutingGenericAfterEncodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### ExecutingGenericAfterEncodeMiddleware() `method`
+
+##### Summary
+
+Executing generic After Message Encode middleware for message of type {Type}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ExecutingGenericBeforeDecodeMiddleware-Microsoft-Extensions-Logging-ILogger-'></a>
+### ExecutingGenericBeforeDecodeMiddleware() `method`
+
+##### Summary
+
+Executing generic Before Message Decode middleware
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ExecutingGenericBeforeEncodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### ExecutingGenericBeforeEncodeMiddleware() `method`
+
+##### Summary
+
+Executing generic Before Message Encode middleware for message of type {Type}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ExecutingSpecificAfterDecodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### ExecutingSpecificAfterDecodeMiddleware() `method`
+
+##### Summary
+
+Executing specific for type After Message Decode middleware for message of type {Type}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ExecutingSpecificBeforeEncodeMiddleware-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### ExecutingSpecificBeforeEncodeMiddleware() `method`
+
+##### Summary
+
+Executing specific for type Before Message Encode middleware for message of type {Type}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ExtractingQueryResponseType-Microsoft-Extensions-Logging-ILogger,System-Type,System-String,System-String-'></a>
+### ExtractingQueryResponseType() `method`
+
+##### Summary
+
+Attempting to get response type for QueryResponse for {TQuery} on {Channel} with {ResponseChannel}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-FilteringServiceMessageByHeaders-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### FilteringServiceMessageByHeaders() `method`
+
+##### Summary
+
+Filtering Service Message message of type {Type} by headers
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-FilteringServiceMessageInFull-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### FilteringServiceMessageInFull() `method`
+
+##### Summary
+
+Filtering Service Message message of type {Type} in full
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ProcessingExceptionOccured-Microsoft-Extensions-Logging-ILogger,System-Exception,System-String,System-Type-'></a>
+### ProcessingExceptionOccured() `method`
+
+##### Summary
+
+An error occured attempting to convert the Service Message of the type {MessageTypeID} to the Query Result of {TQueryResponse}
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ProcessingQueryResponse-Microsoft-Extensions-Logging-ILogger,System-Type,System-String-'></a>
+### ProcessingQueryResponse() `method`
+
+##### Summary
+
+Attempting to produce a Query Result of {TQueryResponse} from the Service Message of the type {MessageTypeID}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ProducingServiceMessage-Microsoft-Extensions-Logging-ILogger,System-Type-'></a>
+### ProducingServiceMessage() `method`
+
+##### Summary
+
+Producing Service Message for message of type {Type}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ReceivedInvalidQueryResponseMessage-Microsoft-Extensions-Logging-ILogger-'></a>
+### ReceivedInvalidQueryResponseMessage() `method`
+
+##### Summary
+
+Received invalid query response message.
+
+Warning
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ReplyChannelMapped-Microsoft-Extensions-Logging-ILogger,System-String-'></a>
+### ReplyChannelMapped() `method`
+
+##### Summary
+
+QueryResponse reply channel mapped to {ReplyChannel}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ResilienceFailedToFallback-Microsoft-Extensions-Logging-ILogger,System-Exception-'></a>
+### ResilienceFailedToFallback() `method`
+
+##### Summary
+
+Failed to fallback
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Pipeline-ResilienceRetryTriggered-Microsoft-Extensions-Logging-ILogger,System-String-'></a>
+### ResilienceRetryTriggered() `method`
+
+##### Summary
+
+Retry fallback has been triggered for {MessageID}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
 <a name='T-MQContract-Logging-EventIds-Publishing'></a>
 ## Publishing `type`
 
@@ -1192,6 +1956,13 @@ MQContract.Logging.EventIds
 
 Publishing related event id values.
 These ids cover publishing operations, queries, bulk publish and related transmission/timeout errors.
+
+<a name='T-MQContract-Logging-Logs-Publishing'></a>
+## Publishing `type`
+
+##### Namespace
+
+MQContract.Logging.Logs
 
 <a name='F-MQContract-Logging-EventIds-Publishing-AttemptingQueryResponse'></a>
 ### AttemptingQueryResponse `constants`
@@ -1337,6 +2108,240 @@ Logged when a pub/sub query transmission fails.
 Logged when awaiting a response for a pub/sub query.
 (23718 - Information)
 
+<a name='M-MQContract-Logging-Logs-Publishing-AttemptingQueryResponse-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type-'></a>
+### AttemptingQueryResponse() `method`
+
+##### Summary
+
+Attempting to execute a Query of {TQuery} with a response {TQueryResponse}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-AttemptingQueryResponseOnPubSubService-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type,System-String-'></a>
+### AttemptingQueryResponseOnPubSubService() `method`
+
+##### Summary
+
+Attempting a QueryResponse call using PubSub style messaging, querying {TQuery}, expecting a response of {TQueryResponse} on {ResponseChannel}
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-BulkPublishingMessages-Microsoft-Extensions-Logging-ILogger,System-Type,System-String-'></a>
+### BulkPublishingMessages() `method`
+
+##### Summary
+
+Bulk Publishing messages {MessageType} on {Channel}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-ExecutingBulkPublish-Microsoft-Extensions-Logging-ILogger-'></a>
+### ExecutingBulkPublish() `method`
+
+##### Summary
+
+Executing bulk publish
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-ExecutingQuery-Microsoft-Extensions-Logging-ILogger,System-Type,System-Type,System-String,System-String-'></a>
+### ExecutingQuery() `method`
+
+##### Summary
+
+Executing QueryResponse of {TQuery}, expecting {TQueryResponse} on {Channel} with {ResponseChannel}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-ExecutingQueryResponseOnInboxService-Microsoft-Extensions-Logging-ILogger-'></a>
+### ExecutingQueryResponseOnInboxService() `method`
+
+##### Summary
+
+Executing a QueryResponse call on an InboxQuery service connection
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-ExecutingQueryResponseOnPubSubService-Microsoft-Extensions-Logging-ILogger,System-String-'></a>
+### ExecutingQueryResponseOnPubSubService() `method`
+
+##### Summary
+
+Executing a QueryResponse call on a standard PubSub service connection using {ResponseChannel}
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-ExecutingQueryResponseOnQueryResponseService-Microsoft-Extensions-Logging-ILogger-'></a>
+### ExecutingQueryResponseOnQueryResponseService() `method`
+
+##### Summary
+
+Executing a QueryResponse call on a QueryResponse service connection
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-InboxQueryMessageTimedout-Microsoft-Extensions-Logging-ILogger-'></a>
+### InboxQueryMessageTimedout() `method`
+
+##### Summary
+
+Inbox Query Message has timed out waiting for the response
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-PubSubQueryResponseRecieved-Microsoft-Extensions-Logging-ILogger-'></a>
+### PubSubQueryResponseRecieved() `method`
+
+##### Summary
+
+Query Response over PubSub recieved
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-PublishingMessage-Microsoft-Extensions-Logging-ILogger,System-Type,System-String-'></a>
+### PublishingMessage() `method`
+
+##### Summary
+
+Publishing message {MessageType} on {Channel}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-QueryExceptionOccured-Microsoft-Extensions-Logging-ILogger,System-Exception-'></a>
+### QueryExceptionOccured() `method`
+
+##### Summary
+
+A query response exception occured
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-StartingResponseListener-Microsoft-Extensions-Logging-ILogger,System-Guid-'></a>
+### StartingResponseListener() `method`
+
+##### Summary
+
+Starting Response listener for Query over PubSub waiting on a message with {CallID}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-TransmittingInboxQuery-Microsoft-Extensions-Logging-ILogger,System-Guid-'></a>
+### TransmittingInboxQuery() `method`
+
+##### Summary
+
+Transmitting Inbox Query request to underlying system with {CorrelationID} and being waiting on response
+
+Information
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-TransmittingInboxQueryFailed-Microsoft-Extensions-Logging-ILogger-'></a>
+### TransmittingInboxQueryFailed() `method`
+
+##### Summary
+
+Inbox Query tranmission failed cleaning up resources
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-TransmittingPubSubQuery-Microsoft-Extensions-Logging-ILogger-'></a>
+### TransmittingPubSubQuery() `method`
+
+##### Summary
+
+Transmitting Query request over PubSub
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-TransmittingPubSubQueryFailed-Microsoft-Extensions-Logging-ILogger-'></a>
+### TransmittingPubSubQueryFailed() `method`
+
+##### Summary
+
+PubSub Query tranmission failed cleaning up resources
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Publishing-WaitingOnPubSubQueryResponse-Microsoft-Extensions-Logging-ILogger-'></a>
+### WaitingOnPubSubQueryResponse() `method`
+
+##### Summary
+
+Waiting on Query Response over PubSub
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
 <a name='T-MQContract-QueryExecutionFailedException'></a>
 ## QueryExecutionFailedException `type`
 
@@ -1404,6 +2409,13 @@ MQContract.Logging.EventIds
 Transport related event id values.
 These ids cover connection discovery, pinging and issues locating connector connections.
 
+<a name='T-MQContract-Logging-Logs-Transport'></a>
+## Transport `type`
+
+##### Namespace
+
+MQContract.Logging.Logs
+
 <a name='F-MQContract-Logging-EventIds-Transport-LocatedTooManyConnections'></a>
 ### LocatedTooManyConnections `constants`
 
@@ -1451,6 +2463,84 @@ Logged when a ping to a service connection is performed.
 
 Logged when unable to find any matching connections for a lookup.
 (55105 - Error)
+
+<a name='M-MQContract-Logging-Logs-Transport-LocatedTooManyConnections-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,System-Collections-Generic-IEnumerable{System-String}-'></a>
+### LocatedTooManyConnections() `method`
+
+##### Summary
+
+Located more than 1 connection for {Channel}, {MessageType} and {HeaderKeys}
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Transport-LocatedTooManyConnectionsForMapType-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,MQContract-ChannelMapper-MapTypes-'></a>
+### LocatedTooManyConnectionsForMapType() `method`
+
+##### Summary
+
+Located more than 1 connection for {Channel}, {MessageType} and {MapType}
+
+Error
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Transport-LocatingConnections-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,System-Collections-Generic-IEnumerable{System-String}-'></a>
+### LocatingConnections() `method`
+
+##### Summary
+
+Locating connection(s) for {Channel}, {MessageType}, {HeaderKeys}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Transport-LocatingConnectionsForMapType-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,MQContract-ChannelMapper-MapTypes-'></a>
+### LocatingConnectionsForMapType() `method`
+
+##### Summary
+
+Locating a connection for {Channel}, {MessageType} and {MapType}
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Transport-PingServiceConnection-Microsoft-Extensions-Logging-ILogger-'></a>
+### PingServiceConnection() `method`
+
+##### Summary
+
+Attempting to call Ping against an underlying service connection
+
+Debug
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-MQContract-Logging-Logs-Transport-UnableToLocateConnections-Microsoft-Extensions-Logging-ILogger,System-String,System-Type,System-Collections-Generic-IEnumerable{System-String}-'></a>
+### UnableToLocateConnections() `method`
+
+##### Summary
+
+Unable to locate any connections matching {Channel}, {MessageType}, {HeaderKeys}
+
+Error
+
+##### Parameters
+
+This method has no parameters.
 
 <a name='T-MQContract-UnknownResponseTypeException'></a>
 ## UnknownResponseTypeException `type`
