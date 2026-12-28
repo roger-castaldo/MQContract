@@ -98,3 +98,15 @@ jobs:
               --source https://api.nuget.org/v3/index.json \
               --skip-duplicate
           done
+
+      - name: Publish SNuGet Packages
+        shell: bash
+        run: |
+          for package in artifacts/*.snupkg; do
+            echo "Publishing: $package"
+
+            dotnet nuget push "$package" \
+              --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+              --source https://api.nuget.org/v3/index.json \
+              --skip-duplicate
+          done
