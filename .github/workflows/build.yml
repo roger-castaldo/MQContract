@@ -42,9 +42,13 @@ jobs:
         run: |
           mkdir -p artifacts
 
-          find src -name '*.csproj' \
-            ! -path '*/Tests/*' \
-            ! -path '*/Samples/*' \
+          find . \
+            -type d \( -name .git -o -name bin -o -name obj \) -prune -o \
+            -type f -name '*.csproj' \
+            ! -path './Testing/*' \
+            ! -path './Samples/*' \
+            ! -path './BenchMark/*' \
+            ! -path './Generators/*' \
             -print0 |
           while IFS= read -r -d '' project; do
             echo "Packing: $project"
