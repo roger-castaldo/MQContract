@@ -3,6 +3,7 @@ using MQContract;
 using MQContract.Interfaces;
 using MQContract.Interfaces.Service;
 using MQContract.Messages;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ConnectorTesting;
 
@@ -30,7 +31,7 @@ public abstract class AConnectorTests
         var task = new Task(() =>
         {
             while (values.Count()<count && !token.IsCancellationRequested)
-                Task.Delay(Delay, token).Wait();
+                Task.Delay(Delay, token).Wait(token);
         });
         task.Start();
         return (await Task.WhenAny(task, Task.Delay(maxTime, token))) == task || values.Count()>=count;
@@ -91,6 +92,11 @@ public abstract class AConnectorTests
             results.Add(result);
         }
 
+        await ValidatePubSubResultsAsync(results, receivedMessages, contractConnection, subscription, errors, token);
+    }
+
+    private async Task ValidatePubSubResultsAsync(IEnumerable<TransmissionResult> results, List<IReceivedMessage<Announcement>> receivedMessages, IContractedConnection contractConnection, ISubscription subscription, List<Exception> errors, CancellationToken token)
+    {
         Assert.IsTrue(results.All(r => !r.IsError), message: $"Publish failed {results.First(r => r.IsError).Error}");
 
         var success = await WaitForCount(receivedMessages, TestAnnouncements.Count(), TimeSpan.FromMinutes(2), token);
@@ -142,24 +148,7 @@ public abstract class AConnectorTests
 
         var results = await contractConnection.BulkPublishAsync(TestAnnouncements, channel: BulkPubSubTopic, cancellationToken: token);
 
-        Assert.IsTrue(results.All(r => !r.IsError), message: $"Publish failed {results.First(r => r.IsError).Error}");
-
-        var success = await WaitForCount(receivedMessages, TestAnnouncements.Count(), TimeSpan.FromMinutes(2), token);
-
-        await Cleanup(contractConnection, subscription);
-
-        Assert.IsTrue(success);
-
-        Assert.HasCount(TestAnnouncements.Count(), receivedMessages);
-        Assert.IsEmpty(errors, message: $"Unexpected errors occurred: {string.Join(", ", errors.Select(e => e.Message))}");
-        foreach (var message in TestAnnouncements)
-        {
-            var receivedMessage = receivedMessages.FirstOrDefault(m => Equals(m.Message.Message, message.Message.Message));
-            Assert.IsNotNull(receivedMessage);
-            Assert.AreEqual(message.Message.Message, receivedMessage.Message.Message);
-            Assert.AreEqual(message.Header!.Count, receivedMessage.Headers.Count);
-            Assert.IsTrue(message.Header.AsEnumerable().All(h => Equals(h.Value, receivedMessage.Headers[h.Key])));
-        }
+        await ValidatePubSubResultsAsync(results, receivedMessages, contractConnection, subscription, errors, token);
     }
 
     private static readonly IEnumerable<TransmissionMessage<Prompt>> TestPrompts = [
@@ -211,8 +200,8 @@ public abstract class AConnectorTests
             var receivedMessage = receivedMessages.FirstOrDefault(m => Equals(m.Message, message.Message));
             Assert.IsNotNull(receivedMessage);
             Assert.AreEqual(message.Message, receivedMessage.Message);
-            Assert.AreEqual(message.Header!.Count, receivedMessage.Headers.Count);
-            Assert.IsTrue(message.Header.AsEnumerable().All(h => Equals(h.Value, receivedMessage.Headers[h.Key])));
+            Assert.AreEqual(message.Header?.Count, receivedMessage.Headers.Count);
+            Assert.IsTrue(message.Header?.AsEnumerable().All(h => Equals(h.Value, receivedMessage.Headers[h.Key])));
         }
 
         for (var x = 0; x<results.Count; x++)
@@ -220,8 +209,8 @@ public abstract class AConnectorTests
             var result = results[x];
             var message = TestPrompts.ElementAt(x);
             Assert.AreEqual($"Greeting {message.Message.FirstName} {message.Message.LastName}", result.Result?.Greeting);
-            Assert.AreEqual(message.Header!.Count, result.Header.Count);
-            Assert.IsTrue(message.Header.AsEnumerable().All(h => Equals(h.Value, result.Header[h.Key])));
+            Assert.AreEqual(message.Header?.Count, result.Header.Count);
+            Assert.IsTrue(message.Header?.AsEnumerable().All(h => Equals(h.Value, result.Header[h.Key])));
         }
     }
 
