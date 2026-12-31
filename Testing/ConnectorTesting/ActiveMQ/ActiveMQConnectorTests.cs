@@ -1,11 +1,12 @@
-﻿using ConnectorTesting.Harnesses;
-using ConnectorTesting.Helpers;
+﻿using ConnectorTesting;
+using ConnectorTesting.Harnesses;
 using MQContract.ActiveMQ;
+using MQContract.Interfaces.Service;
 
-namespace ConnectorTesting;
+namespace ActiveMQ;
 
 [TestClass]
-public class ActiveMQConnectorTests
+public class ActiveMQConnectorTests : AConnectorTests
 {
     private static ActiveMQTestHarness? activeMQTestHarness;
 
@@ -20,35 +21,9 @@ public class ActiveMQConnectorTests
     public static async Task Cleanup()
         => await (activeMQTestHarness?.DisposeAsync()??ValueTask.CompletedTask);
 
-    [TestMethod]
-    public async Task TestPubSub()
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
     {
         Assert.IsNotNull(activeMQTestHarness);
-        var connection = new Connection(new Uri(activeMQTestHarness.BrokerAddress), activeMQTestHarness.UserName, activeMQTestHarness.Password);
-        await PubSubTestHelper.ExecutePubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestBulkPubSub()
-    {
-        Assert.IsNotNull(activeMQTestHarness);
-        var connection = new Connection(new Uri(activeMQTestHarness.BrokerAddress), activeMQTestHarness.UserName, activeMQTestHarness.Password);
-        await BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestQueryResponse()
-    {
-        Assert.IsNotNull(activeMQTestHarness);
-        var connection = new Connection(new Uri(activeMQTestHarness.BrokerAddress), activeMQTestHarness.UserName, activeMQTestHarness.Password);
-        await QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestPing()
-    {
-        Assert.IsNotNull(activeMQTestHarness);
-        var connection = new Connection(new Uri(activeMQTestHarness.BrokerAddress), activeMQTestHarness.UserName, activeMQTestHarness.Password);
-        await PingTestHelper.ExecutePingTestsAsync(connection);
+        return ValueTask.FromResult<IMessageServiceConnection>(new Connection(new Uri(activeMQTestHarness.BrokerAddress), activeMQTestHarness.UserName, activeMQTestHarness.Password));
     }
 }

@@ -1,21 +1,22 @@
 ﻿using Amazon.Runtime;
 using Amazon.SimpleNotificationService;
 using Amazon.SQS;
+using ConnectorTesting;
 using ConnectorTesting.Harnesses;
-using ConnectorTesting.Helpers;
 using MQContract.AmazonSNQS;
+using MQContract.Interfaces.Service;
 
-namespace ConnectorTesting;
+namespace AmazonSQNS;
 
 [TestClass]
-public class AmazonSQNSConnectorTests
+public class AmazonSQNSConnectorTests : AConnectorTests
 {
     private static readonly string[] RequiredTopics = new[]
     {
         "Announcement",
         "Prompt",
         "PromptResponse",
-        BulkPubSubTestHelper.BulkPubSubTopic
+        BulkPubSubTopic
     };
     private const string QueueAttributeName = "QueueArn";
     private static AmazonSQNSTestHarness? amazonSQNSTestHarness;
@@ -62,7 +63,7 @@ public class AmazonSQNSConnectorTests
         {
             ServiceURL = amazonSQNSTestHarness.ConnectionString,
             AuthenticationRegion = "us-east-1",
-            DefaultAWSCredentials = new BasicAWSCredentials("test","test")
+            DefaultAWSCredentials = new BasicAWSCredentials("test", "test")
         };
         var sqsConfig = new AmazonSQSConfig
         {
@@ -73,19 +74,7 @@ public class AmazonSQNSConnectorTests
         return new(snsClientConfiguration: config, sqsClientConfiguration: sqsConfig);
     }
 
-    [TestMethod]
-    public Task TestPubSub()
-        => PubSubTestHelper.ExecutePubSubTestsAsync(GetConnection());
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
+        => ValueTask.FromResult<IMessageServiceConnection>(GetConnection());
 
-    [TestMethod]
-    public Task TestBulkPubSub()
-        => BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(GetConnection());
-
-    [TestMethod]
-    public Task TestQueryResponse()
-        => QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(GetConnection());
-
-    [TestMethod]
-    public Task TestPing()
-        => PingTestHelper.ExecutePingTestsAsync(GetConnection());
 }

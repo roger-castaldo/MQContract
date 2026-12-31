@@ -1,12 +1,13 @@
-﻿using ConnectorTesting.Harnesses;
-using ConnectorTesting.Helpers;
+﻿using ConnectorTesting;
+using ConnectorTesting.Harnesses;
+using MQContract.Interfaces.Service;
 using MQContract.Redis;
 using StackExchange.Redis;
 
-namespace ConnectorTesting;
+namespace Redis;
 
 [TestClass]
-public class RedisConnectorTests
+public class RedisConnectorTests : AConnectorTests
 {
     private static RedisTestHarness? redisTestHarness;
 
@@ -21,43 +22,11 @@ public class RedisConnectorTests
     public static async Task Cleanup()
         => await (redisTestHarness?.DisposeAsync()??ValueTask.CompletedTask);
 
-    [TestMethod]
-    public async Task TestPubSub()
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
     {
         Assert.IsNotNull(redisTestHarness);
         var conf = new ConfigurationOptions();
         conf.EndPoints.Add(redisTestHarness.Endpoints);
-        var connection = new Connection(conf);
-        await PubSubTestHelper.ExecutePubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestBulkPubSub()
-    {
-        Assert.IsNotNull(redisTestHarness);
-        var conf = new ConfigurationOptions();
-        conf.EndPoints.Add(redisTestHarness.Endpoints);
-        var connection = new Connection(conf);
-        await BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestQueryResponse()
-    {
-        Assert.IsNotNull(redisTestHarness);
-        var conf = new ConfigurationOptions();
-        conf.EndPoints.Add(redisTestHarness.Endpoints);
-        var connection = new Connection(conf);
-        await QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestPing()
-    {
-        Assert.IsNotNull(redisTestHarness);
-        var conf = new ConfigurationOptions();
-        conf.EndPoints.Add(redisTestHarness.Endpoints);
-        var connection = new Connection(conf);
-        await PingTestHelper.ExecutePingTestsAsync(connection);
+        return ValueTask.FromResult<IMessageServiceConnection>(new Connection(conf));
     }
 }

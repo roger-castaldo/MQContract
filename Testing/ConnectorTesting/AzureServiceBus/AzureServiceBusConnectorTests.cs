@@ -1,19 +1,20 @@
 ﻿using ConnectorTesting.Harnesses;
-using ConnectorTesting.Helpers;
 using MQContract.AzureServiceBus;
 using Azure.Messaging.ServiceBus.Administration;
+using ConnectorTesting;
+using MQContract.Interfaces.Service;
 
-namespace ConnectorTesting;
+namespace AzureServiceBus;
 
 [TestClass]
-public class AzureServiceBusConnectorTests
+public class AzureServiceBusConnectorTests : AConnectorTests
 {
-    private static readonly string[][] RequiredTopics = 
+    private static readonly string[][] RequiredTopics =
     [
         ["Announcement", "TestGroup"],
         ["Prompt", "TestQueryGroup"],
         ["PromptResponse", "TestGroup"],
-        [BulkPubSubTestHelper.BulkPubSubTopic, "TestBulkGroup"]
+        [BulkPubSubTopic, "TestBulkGroup"]
     ];
     private static AzureServiceBusTestHarness? azureServiceBusTestHarness;
 
@@ -23,7 +24,7 @@ public class AzureServiceBusConnectorTests
         azureServiceBusTestHarness = new AzureServiceBusTestHarness();
         await azureServiceBusTestHarness.StartAsync();
         // Ensure topics exist in the Service Bus namespace used by the test harness.
-        
+
         var adminClient = new ServiceBusAdministrationClient(azureServiceBusTestHarness.AdminConnectionString);
         foreach (var pair in RequiredTopics)
         {
@@ -55,35 +56,10 @@ public class AzureServiceBusConnectorTests
     public static async Task Cleanup()
         => await (azureServiceBusTestHarness?.DisposeAsync()??ValueTask.CompletedTask);
 
-    [TestMethod]
-    public async Task TestPubSub()
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
     {
         Assert.IsNotNull(azureServiceBusTestHarness);
-        var connection = new Connection(new(azureServiceBusTestHarness.ConnectionString));
-        await PubSubTestHelper.ExecutePubSubTestsAsync(connection);
+        return ValueTask.FromResult<IMessageServiceConnection>(new Connection(new(azureServiceBusTestHarness.ConnectionString)));
     }
 
-    [TestMethod]
-    public async Task TestBulkPubSub()
-    {
-        Assert.IsNotNull(azureServiceBusTestHarness);
-        var connection = new Connection(new(azureServiceBusTestHarness.ConnectionString));
-        await BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestQueryResponse()
-    {
-        Assert.IsNotNull(azureServiceBusTestHarness);
-        var connection = new Connection(new(azureServiceBusTestHarness.ConnectionString));
-        await QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestPing()
-    {
-        Assert.IsNotNull(azureServiceBusTestHarness);
-        var connection = new Connection(new(azureServiceBusTestHarness.ConnectionString));
-        await PingTestHelper.ExecutePingTestsAsync(connection);
-    }
 }

@@ -1,12 +1,13 @@
-﻿using ConnectorTesting.Harnesses;
-using ConnectorTesting.Helpers;
+﻿using ConnectorTesting;
+using ConnectorTesting.Harnesses;
 using DotPulsar;
 using MQContract.ApachePulsar;
+using MQContract.Interfaces.Service;
 
-namespace ConnectorTesting;
+namespace Pulsar;
 
 [TestClass]
-public class PulsarConnectorTests
+public class PulsarConnectorTests : AConnectorTests
 {
     private static PulsarTestHarness? pulsarTestHarness;
 
@@ -21,43 +22,11 @@ public class PulsarConnectorTests
     public static async Task Cleanup()
         => await (pulsarTestHarness?.DisposeAsync()??ValueTask.CompletedTask);
 
-    [TestMethod]
-    public async Task TestPubSub()
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
     {
         Assert.IsNotNull(pulsarTestHarness);
         var builder = PulsarClient.Builder()
             .ServiceUrl(new(pulsarTestHarness.BrokerAddress));
-        var connection = new Connection(builder);
-        await PubSubTestHelper.ExecutePubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestBulkPubSub()
-    {
-        Assert.IsNotNull(pulsarTestHarness);
-        var builder = PulsarClient.Builder()
-            .ServiceUrl(new(pulsarTestHarness.BrokerAddress));
-        var connection = new Connection(builder);
-        await BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestQueryResponse()
-    {
-        Assert.IsNotNull(pulsarTestHarness);
-        var builder = PulsarClient.Builder()
-            .ServiceUrl(new(pulsarTestHarness.BrokerAddress));
-        var connection = new Connection(builder);
-        await QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestPing()
-    {
-        Assert.IsNotNull(pulsarTestHarness);
-        var builder = PulsarClient.Builder()
-            .ServiceUrl(new(pulsarTestHarness.BrokerAddress));
-        var connection = new Connection(builder);
-        await PingTestHelper.ExecutePingTestsAsync(connection);
+        return ValueTask.FromResult<IMessageServiceConnection>(new Connection(builder));
     }
 }

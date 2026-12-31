@@ -8,7 +8,7 @@ internal class PulsarTestHarness : AServiceHarness
     public string BrokerAddress { get; private set; } = string.Empty;
 
     protected override IContainer Build()
-        => new PulsarBuilder("apachepulsar/pulsar:3.0.9")
+        => new PulsarBuilder("apachepulsar/pulsar:4.0.15")
             .Build();
 
     protected override void PostStart(IContainer container)

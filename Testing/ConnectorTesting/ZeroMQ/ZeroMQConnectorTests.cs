@@ -1,12 +1,13 @@
 ﻿
-using ConnectorTesting.Helpers;
+using ConnectorTesting;
+using MQContract.Interfaces.Service;
 using MQContract.ZeroMQ;
 using System.Security.Cryptography;
 
-namespace ConnectorTesting;
+namespace ZeroMQ;
 
 [TestClass]
-public class ZeroMQConnectorTests
+public class ZeroMQConnectorTests : AConnectorTests
 {
     private int BindServer(Connection connection)
     {
@@ -18,7 +19,8 @@ public class ZeroMQConnectorTests
                 connection.BindAsServer($"tcp://localhost:{pubPort}");
                 break;
             }
-            catch (Exception) {
+            catch (Exception)
+            {
                 pubPort = RandomNumberGenerator.GetInt32(10000, 11000);
             }
         }
@@ -42,41 +44,12 @@ public class ZeroMQConnectorTests
         }
     }
 
-    [TestMethod]
-    public async Task TestPubSub()
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
     {
-        await using var connection = new Connection();
+        var connection = new Connection();
         var pubPort = BindServer(connection);
         connection.ConnectToServer($"tcp://localhost:{pubPort}");
-        await PubSubTestHelper.ExecutePubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestBulkPubSub()
-    {
-        await using var connection = new Connection();
-        var pubPort = BindServer(connection);
-        connection.ConnectToServer($"tcp://localhost:{pubPort}");
-        await BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestQueryResponse()
-    {
-        await using var connection = new Connection();
-        var pubPort = BindServer(connection);
         BindInbox(connection);
-        connection.ConnectToServer($"tcp://localhost:{pubPort}");
-        await QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestPing()
-    {
-        await using var connection = new Connection();
-        var pubPort = BindServer(connection);
-        BindInbox(connection);
-        connection.ConnectToServer($"tcp://localhost:{pubPort}");
-        await PingTestHelper.ExecutePingTestsAsync(connection);
+        return ValueTask.FromResult<IMessageServiceConnection>(connection);
     }
 }
