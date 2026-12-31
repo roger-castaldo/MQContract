@@ -1,18 +1,19 @@
-﻿using ConnectorTesting.Harnesses;
-using ConnectorTesting.Helpers;
+﻿using ConnectorTesting;
+using ConnectorTesting.Harnesses;
+using MQContract.Interfaces.Service;
 using MQContract.RabbitMQ;
 using RabbitMQ.Client;
 
-namespace ConnectorTesting;
+namespace RabbitMQ;
 
 [TestClass]
-public class RabbitMQConnectorTests
+public class RabbitMQConnectorTests : AConnectorTests
 {
     private static readonly string[] RequiredTopics = new[]
     {
         "Announcement",
         "Prompt",
-        BulkPubSubTestHelper.BulkPubSubTopic
+        BulkPubSubTopic
     };
     private static RabbitMQTestHarness? rabbitMQTestHarness;
 
@@ -41,19 +42,6 @@ public class RabbitMQConnectorTests
     public static async Task Cleanup()
         => await (rabbitMQTestHarness?.DisposeAsync()??ValueTask.CompletedTask);
 
-    [TestMethod]
-    public Task TestPubSub()
-        => PubSubTestHelper.ExecutePubSubTestsAsync(GetConnection());
-
-    [TestMethod]
-    public Task TestBulkPubSub()
-        => BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(GetConnection());
-
-    [TestMethod]
-    public Task TestQueryResponse()
-        => QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(GetConnection());
-
-    [TestMethod]
-    public Task TestPing()
-        => PingTestHelper.ExecutePingTestsAsync(GetConnection());
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
+        => ValueTask.FromResult<IMessageServiceConnection>(GetConnection());
 }

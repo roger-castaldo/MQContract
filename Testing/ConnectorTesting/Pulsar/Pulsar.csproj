@@ -35,16 +35,12 @@
 	</ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\Shared\AConnectorTests.cs" Link="AConnectorTests.cs" />
     <Compile Include="..\Shared\AServiceHarness.cs" Link="AServiceHarness.cs" />
 	<Compile Include="..\Shared\Messages\Announcement.cs" Link="Messages\Announcement.cs" />
 	<Compile Include="..\Shared\Messages\Prompt.cs" Link="Messages\Prompt.cs" />
 	<Compile Include="..\Shared\Messages\TestMessageContext.cs" Link="Messages\TestMessageContext.cs" />
-    <Compile Include="..\Shared\Helpers\BulkPubSubTestHelper.cs" Link="Helpers\BulkPubSubTestHelper.cs" />
-    <Compile Include="..\Shared\Helpers\PingTestHelper.cs" Link="Helpers\PingTestHelper.cs" />
-    <Compile Include="..\Shared\Helpers\PubSubTestHelper.cs" Link="Helpers\PubSubTestHelper.cs" />
-    <Compile Include="..\Shared\Helpers\QueryResponseTestHelper.cs" Link="Helpers\QueryResponseTestHelper.cs" />
-    <Compile Include="..\Shared\Helpers\TestHelper.cs" Link="Helpers\TestHelper.cs" />
-	  <Compile Include="..\Shared\MSTestSettings.cs" Link="MSTestSettings.cs" />
+	<Compile Include="..\Shared\MSTestSettings.cs" Link="MSTestSettings.cs" />
   </ItemGroup>
 
 </Project>

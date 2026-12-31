@@ -1,36 +1,12 @@
-﻿using ConnectorTesting.Helpers;
+﻿using ConnectorTesting;
 using MQContract.InMemory;
+using MQContract.Interfaces.Service;
 
-namespace ConnectorTesting;
+namespace InMemory;
 
 [TestClass]
-public class InMemoryConnectorTests
+public class InMemoryConnectorTests : AConnectorTests
 {
-    [TestMethod]
-    public async Task TestPubSub()
-    {
-        var connection = new Connection();
-        await PubSubTestHelper.ExecutePubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestBulkPubSub()
-    {
-        var connection = new Connection();
-        await BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestQueryResponse()
-    {
-        var connection = new Connection();
-        await QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestPing()
-    {
-        var connection = new Connection();
-        await PingTestHelper.ExecutePingTestsAsync(connection);
-    }
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
+        => ValueTask.FromResult<IMessageServiceConnection>(new Connection());
 }

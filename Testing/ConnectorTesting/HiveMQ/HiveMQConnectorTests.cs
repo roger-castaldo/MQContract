@@ -1,11 +1,12 @@
-﻿using ConnectorTesting.Harnesses;
-using ConnectorTesting.Helpers;
+﻿using ConnectorTesting;
+using ConnectorTesting.Harnesses;
 using MQContract.HiveMQ;
+using MQContract.Interfaces.Service;
 
-namespace ConnectorTesting;
+namespace HiveMQ;
 
 [TestClass]
-public class HiveMQConnectorTests
+public class HiveMQConnectorTests : AConnectorTests
 {
     private static HiveMQTestHarness? hiveMQTestHarness;
 
@@ -32,19 +33,6 @@ public class HiveMQConnectorTests
         });
     }
 
-    [TestMethod]
-    public Task TestPubSub()
-        => PubSubTestHelper.ExecutePubSubTestsAsync(GetConnection());
-
-    [TestMethod]
-    public Task TestBulkPubSub()
-        => BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(GetConnection());
-
-    [TestMethod]
-    public Task TestQueryResponse()
-        => QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(GetConnection());
-
-    [TestMethod]
-    public Task TestPing()
-        => PingTestHelper.ExecutePingTestsAsync(GetConnection());
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
+        => ValueTask.FromResult<IMessageServiceConnection>(GetConnection());
 }

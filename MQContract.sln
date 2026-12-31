@@ -87,17 +87,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ConnectorTesting", "Connect
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{B7DC5F27-18B7-49FE-B4CB-5A936E94E499}"
 	ProjectSection(SolutionItems) = preProject
+		Testing\ConnectorTesting\Shared\AConnectorTests.cs = Testing\ConnectorTesting\Shared\AConnectorTests.cs
 		Testing\ConnectorTesting\Shared\AServiceHarness.cs = Testing\ConnectorTesting\Shared\AServiceHarness.cs
 		Testing\ConnectorTesting\Shared\MSTestSettings.cs = Testing\ConnectorTesting\Shared\MSTestSettings.cs
-	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Helpers", "Helpers", "{B3E29345-3E67-4EB0-8657-EBD516D8B91F}"
-	ProjectSection(SolutionItems) = preProject
-		Testing\ConnectorTesting\Shared\Helpers\BulkPubSubTestHelper.cs = Testing\ConnectorTesting\Shared\Helpers\BulkPubSubTestHelper.cs
-		Testing\ConnectorTesting\Shared\Helpers\PingTestHelper.cs = Testing\ConnectorTesting\Shared\Helpers\PingTestHelper.cs
-		Testing\ConnectorTesting\Shared\Helpers\PubSubTestHelper.cs = Testing\ConnectorTesting\Shared\Helpers\PubSubTestHelper.cs
-		Testing\ConnectorTesting\Shared\Helpers\QueryResponseTestHelper.cs = Testing\ConnectorTesting\Shared\Helpers\QueryResponseTestHelper.cs
-		Testing\ConnectorTesting\Shared\Helpers\TestHelper.cs = Testing\ConnectorTesting\Shared\Helpers\TestHelper.cs
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ActiveMQ", "Testing\ConnectorTesting\ActiveMQ\ActiveMQ.csproj", "{F91373D9-CC16-4451-AD41-277B9EA9AF31}"
@@ -358,7 +350,6 @@ Global
 		{4EF455E7-05D1-4FDA-B0F7-9AB53C9271EC} = {FCAD12F9-6992-44D7-8E78-464181584E06}
 		{FD1442D3-A3A8-43CF-A2F6-1D02A0C8741D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{B7DC5F27-18B7-49FE-B4CB-5A936E94E499} = {FD1442D3-A3A8-43CF-A2F6-1D02A0C8741D}
-		{B3E29345-3E67-4EB0-8657-EBD516D8B91F} = {B7DC5F27-18B7-49FE-B4CB-5A936E94E499}
 		{F91373D9-CC16-4451-AD41-277B9EA9AF31} = {FD1442D3-A3A8-43CF-A2F6-1D02A0C8741D}
 		{8AD87365-9FB0-4882-9780-2150291DA7E2} = {B7DC5F27-18B7-49FE-B4CB-5A936E94E499}
 		{F451C17C-7F71-4611-615B-4AFBD48D76F7} = {FD1442D3-A3A8-43CF-A2F6-1D02A0C8741D}

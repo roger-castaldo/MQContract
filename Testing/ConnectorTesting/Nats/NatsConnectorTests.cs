@@ -1,11 +1,12 @@
-﻿using ConnectorTesting.Harnesses;
-using ConnectorTesting.Helpers;
+﻿using ConnectorTesting;
+using ConnectorTesting.Harnesses;
+using MQContract.Interfaces.Service;
 using MQContract.NATS;
 
-namespace ConnectorTesting;
+namespace Nats;
 
 [TestClass]
-public class NatsConnectorTests
+public class NatsConnectorTests : AConnectorTests
 {
     private static NatsTestHarness? natsTestHarness;
 
@@ -20,35 +21,10 @@ public class NatsConnectorTests
     public static async Task Cleanup()
         => await (natsTestHarness?.DisposeAsync()??ValueTask.CompletedTask);
 
-    [TestMethod]
-    public async Task TestPubSub()
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
     {
         Assert.IsNotNull(natsTestHarness);
-        var connection = new Connection(natsTestHarness.Options);
-        await PubSubTestHelper.ExecutePubSubTestsAsync(connection);
+        return ValueTask.FromResult<IMessageServiceConnection>(new Connection(natsTestHarness.Options));
     }
 
-    [TestMethod]
-    public async Task TestBulkPubSub()
-    {
-        Assert.IsNotNull(natsTestHarness);
-        var connection = new Connection(natsTestHarness.Options);
-        await BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestQueryResponse()
-    {
-        Assert.IsNotNull(natsTestHarness);
-        var connection = new Connection(natsTestHarness.Options);
-        await QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestPing()
-    {
-        Assert.IsNotNull(natsTestHarness);
-        var connection = new Connection(natsTestHarness.Options);
-        await PingTestHelper.ExecutePingTestsAsync(connection);
-    }
 }

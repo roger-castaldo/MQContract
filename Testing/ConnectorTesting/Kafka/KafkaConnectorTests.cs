@@ -1,20 +1,21 @@
 ﻿using Confluent.Kafka;
 using Confluent.Kafka.Admin;
+using ConnectorTesting;
 using ConnectorTesting.Harnesses;
-using ConnectorTesting.Helpers;
+using MQContract.Interfaces.Service;
 using MQContract.Kafka;
 
-namespace ConnectorTesting;
+namespace Kafka;
 
 [TestClass]
-public class KafkaConnectorTests
+public class KafkaConnectorTests : AConnectorTests
 {
     private static readonly string[] RequiredTopics = new[]
     {
         "Announcement",
         "Prompt",
         "PromptResponse",
-        BulkPubSubTestHelper.BulkPubSubTopic
+        BulkPubSubTopic
     };
     private static KafkaTestHarness? kafkaTestHarness;
 
@@ -28,7 +29,7 @@ public class KafkaConnectorTests
             BootstrapServers = kafkaTestHarness.BootstrapAddress
         };
         using var adminClient = new AdminClientBuilder(config).Build();
-        foreach(var topic in RequiredTopics)
+        foreach (var topic in RequiredTopics)
         {
             var ts = new TopicSpecification
             {
@@ -59,51 +60,13 @@ public class KafkaConnectorTests
     public static async Task Cleanup()
         => await (kafkaTestHarness?.DisposeAsync()??ValueTask.CompletedTask);
 
-    [TestMethod]
-    public async Task TestPubSub()
+    protected override ValueTask<IMessageServiceConnection> ProduceConnectionAsync(CancellationToken cancellationToken)
     {
         Assert.IsNotNull(kafkaTestHarness);
-        var connection = new Connection(new()
+        return ValueTask.FromResult<IMessageServiceConnection>(new Connection(new()
         {
             ClientId="TestPubSub",
             BootstrapServers = kafkaTestHarness.BootstrapAddress
-        });
-        await PubSubTestHelper.ExecutePubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestBulkPubSub()
-    {
-        Assert.IsNotNull(kafkaTestHarness);
-        var connection = new Connection(new()
-        {
-            ClientId="TestBulkPubSub",
-            BootstrapServers = kafkaTestHarness.BootstrapAddress
-        });
-        await BulkPubSubTestHelper.ExecuteBulkPubSubTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestQueryResponse()
-    {
-        Assert.IsNotNull(kafkaTestHarness);
-        var connection = new Connection(new()
-        {
-            ClientId="TestQueryResponse",
-            BootstrapServers = kafkaTestHarness.BootstrapAddress
-        });
-        await QueryResponseTestHelper.ExecuteQueryResponseTestsAsync(connection);
-    }
-
-    [TestMethod]
-    public async Task TestPing()
-    {
-        Assert.IsNotNull(kafkaTestHarness);
-        var connection = new Connection(new()
-        {
-            ClientId="TestPing",
-            BootstrapServers = kafkaTestHarness.BootstrapAddress
-        });
-        await PingTestHelper.ExecutePingTestsAsync(connection);
+        }));
     }
 }
